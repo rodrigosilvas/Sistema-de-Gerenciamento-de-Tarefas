@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organize, acompanhe e priorize suas tarefas.">
+  <meta name="color-scheme" content="light dark">
+  <title>Em Dia · Gerenciador de tarefas</title>
+  <link rel="icon" href="./images/marca.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/style.css">
+  <script defer src="./js/storage.js"></script>
+  <script defer src="./js/api.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <div class="brand"><img src="./images/marca.svg" width="40" height="40" alt="">Em Dia</div>
+      <button id="theme" type="button" class="button secondary" aria-pressed="false">Modo escuro</button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <div>
+        <h1 id="title">Minhas tarefas</h1>
+        <p>Organize suas prioridades e acompanhe o que falta concluir.</p>
+      </div>
+      <button class="button primary" id="new-task" type="button"><span aria-hidden="true">＋</span> Nova tarefa</button>
+    </section>
+
+    <dl class="stats" aria-label="Estatísticas de todas as tarefas">
+      <div class="stat"><dt>Total de tarefas</dt><dd id="total">0</dd></div>
+      <div class="stat done"><dt>Concluídas</dt><dd id="completed">0</dd></div>
+      <div class="stat pending"><dt>Pendentes</dt><dd id="pending">0</dd></div>
+    </dl>
+
+    <section class="panel" aria-labelledby="list-heading">
+      <div class="panel-head">
+        <h2 id="list-heading">Lista de tarefas</h2>
+        <div class="tools">
+          <button id="import" type="button" class="button secondary"><span class="spinner" hidden aria-hidden="true"></span><span id="import-label">Carregar exemplos</span></button>
+          <button id="export" type="button" class="button secondary" disabled>Exportar JSON</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar por situação">
+          <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+          <button type="button" data-filter="active" aria-pressed="false">Ativas</button>
+          <button type="button" data-filter="done" aria-pressed="false">Concluídas</button>
+        </div>
+        <label class="search"><span class="visually-hidden">Buscar tarefas</span><input id="search" type="search" placeholder="Buscar tarefas…"></label>
+      </div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <ul id="tasks" class="tasks" aria-label="Tarefas"></ul>
+      <div class="empty" id="empty" hidden>
+        <div class="empty-icon" aria-hidden="true">✓</div>
+        <h3 id="empty-title">Nenhuma tarefa ainda</h3>
+        <p id="empty-text">Crie sua primeira tarefa ou carregue exemplos para explorar o sistema.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="task-form">
+      <h2 id="editor-title">Nova tarefa</h2>
+      <label>Título<input name="title" required maxlength="100" autofocus></label>
+      <label>Descrição<textarea name="description" rows="3" maxlength="600"></textarea></label>
+      <div class="fields">
+        <label>Categoria<select name="category"><option>Pessoal</option><option>Trabalho</option><option>Estudos</option><option>Outros</option><option>Exemplos</option></select></label>
+        <label>Prioridade<select name="priority"><option value="low">Baixa</option><option value="normal" selected>Média</option><option value="high">Alta</option></select></label>
+      </div>
+      <label>Vencimento <span class="muted">(opcional)</span><input type="date" name="due"></label>
+      <p id="form-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close>Cancelar</button><button type="submit" class="button primary">Salvar tarefa</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <form id="delete-form">
+      <h2 id="confirm-title">Excluir tarefa?</h2>
+      <p id="confirm-text"></p>
+      <p id="delete-error" class="error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-close autofocus>Cancelar</button><button type="submit" class="button danger">Excluir tarefa</button></div>
+    </form>
+  </dialog>
+
+  <template id="task-template">
+    <li class="task">
+      <span class="handle" draggable="true" aria-hidden="true" title="Arraste para reordenar">⠿</span>
+      <input class="check" type="checkbox">
+      <div class="task-content">
+        <h3></h3><p></p>
+        <div class="meta"><span class="category"></span><span class="priority"></span><time></time></div>
+      </div>
+      <div class="task-actions">
+        <button type="button" data-action="up" title="Mover para cima">↑</button>
+        <button type="button" data-action="down" title="Mover para baixo">↓</button>
+        <button type="button" data-action="edit">Editar</button>
+        <button type="button" data-action="delete">Excluir</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>
